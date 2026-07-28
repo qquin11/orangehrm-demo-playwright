@@ -1,17 +1,16 @@
 import { Page, Locator} from '@playwright/test';
 
 export class LoginPage {
-    readonly page: Page
-    readonly usernameInput: Locator;
-    readonly passwordInput: Locator;
+    readonly page: Page;
+    readonly usernameTextbox: Locator;
+    readonly passwordTextbox: Locator;
     readonly loginButton: Locator;
     readonly errorMsg: Locator;
-    
 
     constructor(page: Page) {
         this.page = page;
-        this.usernameInput = page.getByPlaceholder('Username');
-        this.passwordInput = page.getByPlaceholder('Password');
+        this.usernameTextbox = page.getByPlaceholder('Username');
+        this.passwordTextbox = page.getByPlaceholder('Password');
         this.loginButton = page.getByRole('button', {name: 'Login'});
         this.errorMsg = page.locator('.oxd-alert-content--error');
     }
@@ -21,8 +20,8 @@ export class LoginPage {
     }
 
     async login(username: string, password: string) {
-        await this.usernameInput.fill(username);
-        await this.passwordInput.fill(password);
+        await this.usernameTextbox.fill(username);
+        await this.passwordTextbox.fill(password);
         await this.loginButton.click();
     }
 }
