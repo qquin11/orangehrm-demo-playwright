@@ -9,6 +9,7 @@ export class PIMPage {
     readonly searchButton: Locator;
     readonly resultTable: Locator;
     readonly recordCountLabel: Locator;
+    readonly autocompleteDropdown: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -24,6 +25,7 @@ export class PIMPage {
         this.searchButton = page.getByRole('button', {name: 'Search'});
         this.resultTable = page.getByRole('table');
         this.recordCountLabel = page.locator('.oxd-text--span').filter({ hasText: 'Found' });
+        this.autocompleteDropdown = page.locator('.oxd-autocomplete-dropdown');
     }
 
     async navigateToPIMPage() {
@@ -34,8 +36,13 @@ export class PIMPage {
         await this.pimItem.click();
     }
 
-    async inputEmployeeName(text: string) {
+    async fillEmployeeName(text: string) {
         await this.employeeNameTextbox.fill(text);
+        const option = this.autocompleteDropdown
+            .getByRole('option', { name: text })
+            .first();
+        await option.waitFor({ state: 'visible' });
+        await option.click();
     }
 
     async clickSearchButton() {
